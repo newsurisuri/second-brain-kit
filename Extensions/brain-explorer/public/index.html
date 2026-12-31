@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>브레인 탐색기</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1 id="title">브레인 탐색기</h1>
+    <div class="search" role="search">
+      <input id="q" type="search" placeholder="파일 이름이나 본문 검색" aria-label="파일 이름이나 본문 검색" autocomplete="off">
+      <div id="results" hidden></div>
+    </div>
+    <div class="segment" role="group" aria-label="보기 방식">
+      <button data-mode="3" aria-pressed="true">3D</button>
+      <button data-mode="2" aria-pressed="false">2D</button>
+    </div>
+    <button id="rescan" title="폴더를 다시 읽어 바뀐 내용을 반영해요">새로 읽기</button>
+  </header>
+  <main>
+    <section id="stage" aria-label="폴더와 문서 지도">
+      <canvas id="map" tabindex="0" aria-label="폴더와 문서 지도. 방향키로 이동, 더하기와 빼기로 확대·축소. 같은 내용을 오른쪽 목록에서도 볼 수 있어요."></canvas>
+      <div id="notice" role="status"></div>
+      <div id="tip" hidden></div>
+      <div class="tools">
+        <div class="segment" id="drag" role="group" aria-label="빈 곳을 끌 때">
+          <button data-drag="rotate" aria-pressed="true">끌어서 회전</button>
+          <button data-drag="pan" aria-pressed="false">끌어서 이동</button>
+        </div>
+        <div class="segment" role="group" aria-label="확대·축소">
+          <button id="out" aria-label="축소">−</button>
+          <button id="in" aria-label="확대">+</button>
+          <button id="fit">전체 보기</button>
+        </div>
+      </div>
+      <details id="legend" open><summary>범례</summary><div id="legend-body"></div></details>
+    </section>
+    <aside id="panel" aria-label="선택한 항목"></aside>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
